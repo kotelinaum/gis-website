@@ -1,0 +1,126 @@
+.table-section {
+    padding: 1.25vw 1.25vw 1.67vw;
+    font-family: "Raleway", system-ui, sans-serif;
+    font-size: 0.78vw;
+    color: #222;
+}
+
+.table-toolbar { margin-bottom: 0.63vw; }
+
+#tableSearch {
+    width: 9vw;
+    padding: 0.63vw 0.83vw;
+    border: 1px solid #dde3ea;
+    border-radius: 0.31vw;
+    font-size: 0.78vw;
+    background: #fff;
+}
+
+.table-wrap {
+    border: 1px solid #dde3ea;
+    background: #fff;
+    overflow-x: auto;
+}
+
+#dataTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#dataTable th {
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.63vw;
+    font-weight: 700;
+    padding: 1vw 0.83vw;
+    border-bottom: 1px solid #dde3ea;
+}
+
+#dataTable td {
+    padding: 0.9vw 0.83vw;
+    font-size: 0.73vw;
+}
+
+#dataTable tbody tr:nth-child(odd)  { background: #f1f1f1; }
+#dataTable tbody tr:nth-child(even) { background: #fff; }
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.83vw;
+}
+
+.table-info {
+    display: flex;
+    align-items: center;
+    gap: 0.42vw;
+}
+
+#pageSize {
+    padding: 0.31vw 0.52vw;
+    background: #6c757d;
+    color: #fff;
+    border: 0;
+    border-radius: 0.31vw;
+    font-size: 0.73vw;
+}
+
+.pagination { display: flex; gap: 0.31vw; align-items: center; }
+
+.pagination button {
+    min-width: 1.77vw;
+    padding: 0.42vw 0.52vw;
+    border: 1px solid #dde3ea;
+    background: #fff;
+    color: #2a7f86;
+    border-radius: 0.21vw;
+    font-size: 0.73vw;
+    cursor: pointer;
+}
+
+.pagination button.active { background: #2a7f86; border-color: #2a7f86; color: #fff; }
+.pagination button:disabled { color: #aaa; cursor: default; }
+.pagination .dots { padding: 0 0.31vw; color: #888; }
+
+.table-actions { display: flex; justify-content: flex-end; margin-top: 1.25vw; }
+
+#exportBtn {
+    padding: 0.73vw 1.04vw;
+    background: #12a67a;
+    color: #fff;
+    border: 0;
+    border-radius: 0.31vw;
+    font-size: 0.78vw;
+    font-weight: 600;
+    cursor: pointer;
+}
+#exportBtn:hover { background: #0e8f69; }
+
+/* Phones: normal px sizes again */
+@media (max-width: 600px) {
+    .table-section { padding: 16px 12px 24px; font-size: 14px; }
+    #tableSearch { width: 100%; padding: 10px 12px; font-size: 14px; border-radius: 6px; }
+    #dataTable th { font-size: 12px; padding: 12px 10px; }
+    #dataTable th.sortable::after { font-size: 12px; }
+    #dataTable td { font-size: 14px; padding: 12px 10px; }
+    .table-footer { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 12px; }
+    .table-info { gap: 8px; flex-wrap: wrap; }
+    #pageSize { padding: 6px 10px; font-size: 14px; border-radius: 6px; }
+    .pagination { flex-wrap: wrap; gap: 6px; }
+    .pagination button { min-width: 34px; padding: 8px 10px; font-size: 14px; border-radius: 4px; }
+    .table-actions { margin-top: 16px; }
+    #exportBtn { padding: 12px 18px; font-size: 14px; border-radius: 6px; }
+}
+
+#dataTable th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+#dataTable th.sortable::after {
+    content: " \2195";
+    color: #aaa;
+    font-size: 0.73vw;
+}
+#dataTable th.sortable.asc::after  { content: " \25B2"; color: #2a7f86; }
+#dataTable th.sortable.desc::after { content: " \25BC"; color: #2a7f86; }
