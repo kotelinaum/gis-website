@@ -8,17 +8,27 @@
     border-bottom: 1px solid #c9ced6;
 }
 
-/* Two columns: form on the left, map on the right */
+/* Two columns, 50% / 50% */
 .contact-wrapper {
+    --map-h: max(11.5vw, calc(100vh - 22vw));   /* the map height, also used for the form */
+    --button-area: 3.1vw;                       /* space the "Прати" button needs under the fields */
+
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.56vw;
     padding: 1.04vw 1.56vw;
 }
 
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    /* the fields end at the same line as the map, the button sits below them */
+    height: calc(var(--map-h) + var(--button-area));
+}
+
 .contact-form label {
     display: block;
-    margin: 0.52vw 0 0.31vw;
+    margin: 1vw 0 0.31vw;   /* 1vw = space above each label, change this to get more or less air */
     font-size: 0.83vw;
 }
 
@@ -37,11 +47,15 @@
     box-sizing: border-box;
 }
 
+/* The message box takes the free space, so the form ends where the map ends */
 .contact-form textarea {
-    resize: vertical;
+    flex: 1;
+    min-height: 4vw;
+    resize: none;
 }
 
 .contact-form button {
+    align-self: flex-start;
     margin-top: 1.04vw;
     padding: 0.52vw 0.83vw;
     background: #0d6efd;
@@ -57,8 +71,7 @@
 }
 
 #map {
-    height: calc(100vh - 22vw);
-    min-height: 11.5vw;
+    height: var(--map-h);
 }
 
 .contact-info {
@@ -84,7 +97,38 @@
 .contact-info a:hover {
     text-decoration: underline;
 }
+/* Bottom bar of the map: white strip, sources on the left, "Powered by Esri" on the right */
+.leaflet-bottom.leaflet-left {
+    right: 0;
+}
 
+.leaflet-bottom.leaflet-left .leaflet-control-attribution {
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0.21vw 0.6vw;
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    font-size: 0.73vw;
+}
+
+.leaflet-bottom.leaflet-right .leaflet-control.powered-by {
+    margin: 0;
+    padding: 0.21vw 0.6vw;
+    background: transparent;
+    color: #333;
+    font-size: 0.73vw;
+    line-height: 1.4;
+}
+
+.leaflet-bottom.leaflet-left .leaflet-control-attribution {
+    line-height: 1.4;
+}
+
+.leaflet-control.powered-by a {
+    color: #333;
+    text-decoration: underline;
+}
 /* On phones: stack the columns, use normal px sizes again */
 @media (max-width: 440px) {
     .page-title {
@@ -93,9 +137,14 @@
     }
 
     .contact-wrapper {
+        --map-h: 300px;
         grid-template-columns: 1fr;
         gap: 20px;
         padding: 20px 16px;
+    }
+
+    .contact-form {
+        height: auto;
     }
 
     .contact-form label {
@@ -114,16 +163,17 @@
         font-size: 16px;
     }
 
+    .contact-form textarea {
+        flex: none;
+        height: 150px;
+        min-height: 0;
+    }
+
     .contact-form button {
         margin-top: 20px;
         padding: 10px 16px;
         border-radius: 6px;
         font-size: 16px;
-    }
-
-    #map {
-        height: 300px;
-        min-height: 0;
     }
 
     .contact-info {
@@ -138,5 +188,11 @@
     .contact-info i {
         width: 20px;
         margin-right: 8px;
+    }
+
+    .leaflet-bottom.leaflet-left .leaflet-control-attribution,
+    .leaflet-control.powered-by {
+        padding: 3px 8px;
+        font-size: 11px;
     }
 }

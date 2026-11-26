@@ -6,17 +6,52 @@
     <title>Почетна</title>
 
     <script src="Js/layout.js" defer></script>
-
+    <link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css">
     <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/table.css">
 </head>
-<body class="map-page">
+<body>
 
 <div id="viewDiv"></div>
+<section class="table-section">
+    <div class="table-toolbar">
+        <input type="search" id="tableSearch" placeholder="Пребарај...">
+    </div>
 
+    <div class="table-wrap">
+        <table id="dataTable">
+            <thead>
+            <tr>
+                <th class="sortable" data-key="id">Object ID</th>
+                <th class="sortable" data-key="ime">Име</th>
+                <th class="sortable" data-key="adresa">Адреса</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="table-footer">
+        <div class="table-info">
+            <span id="tableInfo"></span>
+            <select id="pageSize">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span>rows per page</span>
+        </div>
+        <div id="pagination" class="pagination"></div>
+    </div>
+
+    <div class="table-actions">
+        <button type="button" id="exportBtn">Експорт</button>
+    </div>
+</section>
 <script src="https://js.arcgis.com/4.30/"></script>
 <script src="Js/map.js"></script>
-
-
+<script src="Js/table.js"></script>
 
 </body>
 </html>

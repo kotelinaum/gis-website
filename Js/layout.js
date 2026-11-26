@@ -53,7 +53,7 @@
     var SOCIAL = [
         { name: "Instagram", icon: "fa-instagram", url: "https://www.instagram.com" },
         { name: "Facebook",  icon: "fa-facebook",  url: "https://www.facebook.com" },
-        { name: "Twitter",   icon: "fa-twitter",   url: "https://twitter.com" },
+        { name: "Twitter",   icon: "fa-x-twitter",   url: "https://x.com" },
         { name: "LinkedIn",  icon: "fa-linkedin",  url: "https://www.linkedin.com/in" },
         { name: "GitHub",    icon: "fa-github",    url: "https://github.com" }
     ];
