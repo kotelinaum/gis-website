@@ -29,6 +29,125 @@
     background: #000;
 }
 
+/* ---------- Custom video controls (sized in vw, like the rest of the page) ---------- */
+.video-player {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.42vw;
+    background: #000;
+    line-height: 0;
+}
+
+.video-player .site-video {
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.video-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.83vw;
+    padding: 1.4vw 0.83vw 0.6vw;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+    color: #fff;
+    font-family: "Raleway", system-ui, sans-serif;
+    font-size: 0.83vw;
+    line-height: 1.2;
+    transition: opacity 0.25s;
+}
+
+/* While playing, the controls hide, and show again when the mouse is over the video */
+.video-player.is-playing .video-controls {
+    opacity: 0;
+}
+.video-player.is-playing:hover .video-controls,
+.video-player.is-playing:focus-within .video-controls {
+    opacity: 1;
+}
+
+.vc-btn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.77vw;
+    height: 1.77vw;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 1.04vw;
+    line-height: 1;
+    cursor: pointer;
+}
+.vc-btn:hover,
+.vc-btn:focus-visible {
+    color: #19b5f2;
+}
+
+.vc-time {
+    flex: none;
+    white-space: nowrap;
+}
+
+.vc-slider {
+    position: relative;
+    height: 0.31vw;
+    border-radius: 0.16vw;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    touch-action: none;
+}
+/* bigger clickable area around the thin bar */
+.vc-slider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.6vw;
+    bottom: -0.6vw;
+}
+.vc-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #fff;
+    pointer-events: none;
+}
+
+.vc-progress {
+    flex: 1;
+}
+.vc-volume {
+    flex: none;
+    width: 5vw;
+}
+
+/* Full screen */
+.video-player:fullscreen {
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+}
+.video-player:fullscreen .site-video {
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+.video-player:-webkit-full-screen {
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+}
+.video-player:-webkit-full-screen .site-video {
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
 @media (max-width: 440px) {
     .video-section-title {
         padding: 14px 24px 10px;
@@ -46,5 +165,35 @@
         aspect-ratio: 16 / 9;
         object-fit: contain;
         border-radius: 8px;
+    }
+
+    .video-player {
+        border-radius: 8px;
+    }
+
+    .video-controls {
+        gap: 10px;
+        padding: 20px 10px 8px;
+        font-size: 13px;
+    }
+
+    .vc-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .vc-slider {
+        height: 5px;
+        border-radius: 3px;
+    }
+    .vc-slider::before {
+        top: -12px;
+        bottom: -12px;
+    }
+
+    /* phones have their own volume buttons */
+    .vc-volume {
+        display: none;
     }
 }

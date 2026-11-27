@@ -97,6 +97,7 @@
 .contact-info a:hover {
     text-decoration: underline;
 }
+
 /* Bottom bar of the map: white strip, sources on the left, "Powered by Esri" on the right */
 .leaflet-bottom.leaflet-left {
     right: 0;
@@ -129,6 +130,20 @@
     color: #333;
     text-decoration: underline;
 }
+
+/* Zoom buttons (+ / -) in vw, so they scale with the page */
+.leaflet-container .leaflet-bar a {
+    width: 1.56vw;
+    height: 1.56vw;
+    line-height: 1.56vw;
+    font-size: 0.94vw;
+}
+
+.leaflet-top.leaflet-left .leaflet-control {
+    margin-top: 0.52vw;
+    margin-left: 0.52vw;
+}
+
 /* On phones: stack the columns, use normal px sizes again */
 @media (max-width: 440px) {
     .page-title {
@@ -194,5 +209,17 @@
     .leaflet-control.powered-by {
         padding: 3px 8px;
         font-size: 11px;
+    }
+
+    .leaflet-container .leaflet-bar a {
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        font-size: 18px;
+    }
+
+    .leaflet-top.leaflet-left .leaflet-control {
+        margin-top: 10px;
+        margin-left: 10px;
     }
 }

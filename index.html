@@ -15,16 +15,16 @@
 <div id="viewDiv"></div>
 <section class="table-section">
     <div class="table-toolbar">
-        <input type="search" id="tableSearch" placeholder="Пребарај...">
+        <input type="search" id="tableSearch" placeholder="Пребарај..." data-i18n-placeholder="table.search">
     </div>
 
     <div class="table-wrap">
         <table id="dataTable">
             <thead>
             <tr>
-                <th class="sortable" data-key="id">Object ID</th>
-                <th class="sortable" data-key="ime">Име</th>
-                <th class="sortable" data-key="adresa">Адреса</th>
+                <th class="sortable" data-key="id" data-i18n="table.id">Object ID</th>
+                <th class="sortable" data-key="ime" data-i18n="table.name">Име</th>
+                <th class="sortable" data-key="adresa" data-i18n="table.address">Адреса</th>
             </tr>
             </thead>
             <tbody></tbody>
@@ -40,15 +40,19 @@
                 <option value="50">50</option>
                 <option value="100">100</option>
             </select>
-            <span>rows per page</span>
+            <span data-i18n="table.perPage">rows per page</span>
         </div>
         <div id="pagination" class="pagination"></div>
     </div>
 
     <div class="table-actions">
-        <button type="button" id="exportBtn">Експорт</button>
+        <button type="button" id="exportBtn" data-i18n="table.export">Експорт</button>
     </div>
 </section>
+<script src="Js/translations.js"></script>
+<script>
+    var dojoConfig = {locale: localStorage.getItem("lang") || "mk"};
+</script>
 <script src="https://js.arcgis.com/4.30/"></script>
 <script src="Js/map.js"></script>
 <script src="Js/table.js"></script>

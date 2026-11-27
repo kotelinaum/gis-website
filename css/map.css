@@ -13,15 +13,24 @@
     height: 100%;
 }
 
-@media (max-width: 600px) {
-    #viewDiv {
-        height: calc(100vh - 230px);
-        min-height: 350px;
-    }
+/* Legend: works in any corner or inside a button, sizes in vw like the rest of the page */
+.esri-ui .esri-legend {
+    width: 23.4vw;
+    min-height: 10.4vw;
+    padding: 0.52vw;
 }
 
-.esri-ui-bottom-left .esri-legend {
-    width: 450px;
-    min-height: 200px;
-    padding: 10px;
+/* Phones: normal px sizes again */
+@media (max-width: 600px) {
+    #viewDiv {
+        height: calc(100vh - 80px);
+        min-height: 350px;
+    }
+
+    .esri-ui .esri-legend {
+        width: auto;
+        max-width: calc(100vw - 90px);
+        min-height: 0;
+        padding: 10px;
+    }
 }
