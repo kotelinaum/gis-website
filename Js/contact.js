@@ -1,3 +1,5 @@
+// ===================== MAP =====================
+
 // Place where the map starts: [latitude, longitude]
 const place = [41.996092043617345, 21.42432935914003];
 
@@ -17,25 +19,19 @@ function dotRadius(width) {
     return width <= PHONE_WIDTH ? 8 : width * 0.0042;   // 0.42vw
 }
 
-// Create the map inside the <div id="map">
-// (without the default attribution, we place our own below)
-// zoomSnap: 0 allows in-between zoom levels
 const map = L.map('map', {
     attributionControl: false,
     zoomSnap: 0,
     zoomDelta: 0.5
 }).setView(place, zoomFor(window.innerWidth));
 
-// Sources on the bottom left, without the "Leaflet" prefix
 L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
 
-// Esri street map tiles (the same style as in your screenshot)
 L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
     { attribution: 'Esri | TomTom | Garmin | GeoTechnologies, Inc | METI/NASA | USGS' }
 ).addTo(map);
 
-// "Powered by Esri" on the bottom right
 const powered = L.control({ position: 'bottomright' });
 powered.onAdd = function () {
     const div = L.DomUtil.create('div', 'powered-by');
@@ -44,7 +40,6 @@ powered.onAdd = function () {
 };
 powered.addTo(map);
 
-// Orange dot on the location
 const dot = L.circleMarker(place, {
     radius: dotRadius(window.innerWidth),
     color: '#e8731a',
@@ -52,8 +47,6 @@ const dot = L.circleMarker(place, {
     fillOpacity: 1
 }).addTo(map);
 
-// When the browser zoom or the window size changes, adjust the map zoom
-// so the same area stays visible and the dot keeps its size
 let lastWidth = window.innerWidth;
 window.addEventListener('resize', function () {
     const width = window.innerWidth;
@@ -68,4 +61,62 @@ window.addEventListener('resize', function () {
     dot.setRadius(dotRadius(width));
 
     lastWidth = width;
+});
+
+
+// ===================== CONTACT FORM VALIDATION =====================
+
+const form = document.querySelector('.contact-form');
+
+const rules = {
+    name: v => {
+        if (!v.trim()) return 'Внесете име.';
+        if (v.trim().length < 2) return 'Името е премногу кратко.';
+        if (!/^[\p{L}\s'-]+$/u.test(v.trim())) return 'Името смее да содржи само букви.';
+        return '';
+    },
+    email: v => {
+        if (!v.trim()) return 'Внесете е-пошта.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Внесете валидна е-пошта.';
+        return '';
+    },
+    subject: v => {
+        if (!v.trim()) return 'Внесете тема.';
+        if (v.trim().length < 3) return 'Темата е премногу кратка.';
+        return '';
+    },
+    message: v => {
+        if (!v.trim()) return 'Внесете порака.';
+        if (v.trim().length < 10) return 'Пораката мора да има барем 10 знаци.';
+        return '';
+    }
+};
+
+function validateField(id) {
+    const input = document.getElementById(id);
+    const msg = rules[id](input.value);
+    document.getElementById(id + '-error').textContent = msg;
+    input.classList.toggle('invalid', !!msg);
+    input.classList.toggle('valid', !msg);
+    return !msg;
+}
+
+Object.keys(rules).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => validateField(id));
+    el.addEventListener('input', () => {
+        if (el.classList.contains('invalid')) validateField(id);
+    });
+});
+
+form.addEventListener('submit', e => {
+    e.preventDefault();
+    const allValid = Object.keys(rules).map(validateField).every(Boolean);
+    if (!allValid) {
+        form.querySelector('.invalid')?.focus();
+        return;
+    }
+    console.log('Формата е валидна', Object.fromEntries(new FormData(form)));
+    form.reset();
+    form.querySelectorAll('.valid').forEach(el => el.classList.remove('valid'));
 });

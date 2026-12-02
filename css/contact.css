@@ -70,6 +70,21 @@
     background: #0b5ed7;
 }
 
+/* Paper-plane icon next to the "Прати" text (drawn in CSS, so no extra file is needed) */
+.contact-form button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+}
+
+.contact-form button::before {
+    content: "";
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='22' y1='2' x2='11' y2='13'/%3E%3Cpolygon points='22 2 15 22 11 13 2 9 22 2'/%3E%3C/svg%3E");
+}
+
 #map {
     height: var(--map-h);
 }
@@ -96,6 +111,36 @@
 
 .contact-info a:hover {
     text-decoration: underline;
+}
+
+/* Validation: error messages and field colors */
+.contact-form .error {
+    display: block;
+    margin-top: 0.21vw;
+    font-size: 0.73vw;
+    line-height: 1.3;
+    color: #dc3545;
+}
+
+.contact-form input.invalid,
+.contact-form textarea.invalid {
+    border-color: #dc3545;
+}
+
+.contact-form input.valid,
+.contact-form textarea.valid {
+    border-color: #198754;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #0d6efd;
+}
+
+.contact-form input.invalid:focus,
+.contact-form textarea.invalid:focus {
+    border-color: #dc3545;
 }
 
 /* Bottom bar of the map: white strip, sources on the left, "Powered by Esri" on the right */
@@ -221,5 +266,10 @@
     .leaflet-top.leaflet-left .leaflet-control {
         margin-top: 10px;
         margin-left: 10px;
+    }
+
+    .contact-form .error {
+        margin-top: 4px;
+        font-size: 13px;
     }
 }
