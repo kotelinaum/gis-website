@@ -7,6 +7,7 @@
 (function () {
     // Site root, worked out from where this script lives (…/JS/layout.js -> …/)
     var ROOT = new URL("../", document.currentScript.src).href;
+    var SCRIPT_SRC = document.currentScript.src;   // where layout.js lives (used to find translations.js)
 
     // Makes the page scale properly on phones/tablets (added if the page forgot it)
     if (!document.querySelector('meta[name="viewport"]')) {
@@ -157,6 +158,17 @@
     customElements.define("site-footer", SiteFooter);
 
     // Auto-insert: header at the top, footer at the bottom
+    // Every page needs translations.js. If a page forgot it, load it here, so the chosen language
+    // (saved in the browser) is applied on every page, and the header never falls back to Macedonian.
+    function ensureTranslations(done) {
+        if (window.TRANSLATIONS) return done();
+        var s = document.createElement("script");
+        s.src = new URL("translations.js", SCRIPT_SRC).href;
+        s.onload = done;
+        s.onerror = done;
+        document.head.appendChild(s);
+    }
+
     function mount() {
         if (!document.querySelector("site-header")) {
             document.body.insertBefore(document.createElement("site-header"), document.body.firstChild);
@@ -164,7 +176,9 @@
         if (!document.querySelector("site-footer")) {
             document.body.appendChild(document.createElement("site-footer"));
         }
-        setLanguage(getLang());
+        ensureTranslations(function () {
+            setLanguage(getLang());
+        });
     }
 
     if (document.readyState === "loading") {
