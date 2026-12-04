@@ -76,6 +76,74 @@
         "uniform chart scaling": { mk: "Униформна скала на графикот", sq: "Shkallëzim uniform i grafikut" },
         "metric": { mk: "Метрички", sq: "Metrike" },
         "imperial": { mk: "Империјални", sq: "Imperiale" },
+        "layout": { mk: "Распоред", sq: "Faqosja" },
+        "map only": { mk: "Само мапа", sq: "Vetëm harta" },
+        "exports": { mk: "Експортирани датотеки", sq: "Eksportet" },
+        "title": { mk: "Наслов", sq: "Titulli" },
+        "title of file": { mk: "Наслов на датотеката", sq: "Titulli i skedarit" },
+        "template": { mk: "Шаблон", sq: "Shablloni" },
+        "show print area": { mk: "Прикажи површина за печатење", sq: "Shfaq zonën e printimit" },
+        "file format": { mk: "Формат на датотека", sq: "Formati i skedarit" },
+        "advanced options": { mk: "Напредни опции", sq: "Opsione të avancuara" },
+        "author": { mk: "Автор", sq: "Autori" },
+        "copyright": { mk: "Авторски права", sq: "E drejta e autorit" },
+        "include legend": { mk: "Вклучи легенда", sq: "Përfshi legjendën" },
+        "include attribution": { mk: "Вклучи извори", sq: "Përfshi atribuimin" },
+        "width": { mk: "Ширина", sq: "Gjerësia" },
+        "height": { mk: "Висина", sq: "Lartësia" },
+        "scale": { mk: "Размер", sq: "Shkalla" },
+        "set scale": { mk: "Постави размер", sq: "Cakto shkallën" },
+        "map scale": { mk: "Размер на мапата", sq: "Shkalla e hartës" },
+        "current map scale": { mk: "Тековен размер на мапата", sq: "Shkalla aktuale e hartës" },
+        "your exports will appear here.": { mk: "Вашите експорти ќе се појават овде.", sq: "Eksportet tuaja do të shfaqen këtu." },
+        "no exports yet": { mk: "Сè уште нема експорти", sq: "Ende nuk ka eksporte" },
+        "exporting": { mk: "Се експортира…", sq: "Po eksportohet…" },
+        "file name": { mk: "Име на датотека", sq: "Emri i skedarit" },
+        "no exported files": { mk: "Нема експортирани датотеки", sq: "Nuk ka skedarë të eksportuar" },
+        "when you export a file, it will be shown here. exports are only stored for a short period of time. download your export to ensure continued access.": { mk: "Кога ќе експортирате датотека, таа ќе се прикаже овде. Експортите се чуваат само краток период. Преземете го вашиот експорт за да го задржите пристапот.", sq: "Kur të eksportoni një skedar, ai do të shfaqet këtu. Eksportet ruhen vetëm për një periudhë të shkurtër kohe. Shkarkoni eksportin tuaj për të ruajtur aksesin." },
+        "when you export a file, it will be shown here.": { mk: "Кога ќе експортирате датотека, таа ќе се прикаже овде.", sq: "Kur të eksportoni një skedar, ai do të shfaqet këtu." },
+        "exports are only stored for a short period of time.": { mk: "Експортите се чуваат само краток период.", sq: "Eksportet ruhen vetëm për një periudhë të shkurtër kohe." },
+        "download your export to ensure continued access.": { mk: "Преземете го вашиот експорт за да го задржите пристапот.", sq: "Shkarkoni eksportin tuaj për të ruajtur aksesin." },
+        "download": { mk: "Преземи", sq: "Shkarko" },
+        "enable tooltips": { mk: "Вклучи совети", sq: "Aktivizo këshillat" },
+        "enable snapping": { mk: "Вклучи привлекување (snapping)", sq: "Aktivizo kapjen (snapping)" },
+        "geometry guides": { mk: "Геометриски водичи", sq: "Udhëzuesit gjeometrikë" },
+        "feature to feature": { mk: "Објект до објект", sq: "Objekt me objekt" },
+        "snapping layers": { mk: "Слоеви за привлекување", sq: "Shtresat për kapje" },
+        "select features": { mk: "Избери објекти", sq: "Zgjidh objektet" },
+        "draw a point": { mk: "Нацртај точка", sq: "Vizato një pikë" },
+        "draw a polyline": { mk: "Нацртај линија", sq: "Vizato një vijë" },
+        "draw a polygon": { mk: "Нацртај полигон", sq: "Vizato një shumëkëndësh" },
+        "draw a rectangle": { mk: "Нацртај правоаголник", sq: "Vizato një drejtkëndësh" },
+        "draw a circle": { mk: "Нацртај круг", sq: "Vizato një rreth" },
+        "create point": { mk: "Создај точка", sq: "Krijo pikë" },
+        "create polyline": { mk: "Создај линија", sq: "Krijo vijë" },
+        "create polygon": { mk: "Создај полигон", sq: "Krijo shumëkëndësh" },
+        "create rectangle": { mk: "Создај правоаголник", sq: "Krijo drejtkëndësh" },
+        "create circle": { mk: "Создај круг", sq: "Krijo rreth" },
+        "line": { mk: "Линија", sq: "Vija" },
+        "format settings": { mk: "Поставки на форматот", sq: "Cilësimet e formatit" },
+        "change coordinate display": { mk: "Променете го приказот на координатите", sq: "Ndryshoni shfaqjen e koordinatave" },
+        "preview": { mk: "Преглед", sq: "Pamja paraprake" },
+        "add conversion": { mk: "Додај конверзија", sq: "Shto konvertim" },
+        "edit conversions": { mk: "Уреди конверзии", sq: "Redakto konvertimet" },
+        "edit conversion list": { mk: "Уреди ја листата на конверзии", sq: "Redakto listën e konvertimeve" },
+        "capture mode": { mk: "Режим на земање координати", sq: "Modaliteti i kapjes së koordinatave" },
+        "capture coordinates": { mk: "Земи координати од мапата", sq: "Kap koordinatat nga harta" },
+        "back": { mk: "Назад", sq: "Prapa" },
+        "go back": { mk: "Назад", sq: "Prapa" },
+        "reverse coordinate order": { mk: "Обратен редослед на координати", sq: "Ktheje rendin e koordinatave" },
+        "copy": { mk: "Копирај", sq: "Kopjo" },
+        "copy to clipboard": { mk: "Копирај во клипборд", sq: "Kopjo në clipboard" },
+        "remove conversion": { mk: "Отстрани конверзија", sq: "Hiq konvertimin" },
+        "go to location": { mk: "Оди до локација", sq: "Shko te vendndodhja" },
+        "coordinate conversion": { mk: "Конверзија на координати", sq: "Konvertimi i koordinatave" },
+        "custom": { mk: "Прилагодено", sq: "E personalizuar" },
+        "input coordinate": { mk: "Внеси координата", sq: "Vendos koordinatën" },
+        "input coordinates": { mk: "Внеси координати", sq: "Vendos koordinatat" },
+        "convert": { mk: "Конвертирај", sq: "Konverto" },
+        "enter coordinate": { mk: "Внеси координата", sq: "Vendos koordinatën" },
+        "invalid coordinate": { mk: "Невалидна координата", sq: "Koordinatë e pavlefshme" },
         "new measurement": { mk: "Ново мерење", sq: "Matje e re" },
         "clear": { mk: "Исчисти", sq: "Pastro" },
 
@@ -105,7 +173,8 @@
     var observer = null;
 
     function lang() {
-        return window.I18N ? window.I18N.getLang() : "mk";
+        var l = localStorage.getItem("lang") || "mk";      // saved by layout.js when a flag is clicked
+        return l === "en" || l === "sq" ? l : "mk";
     }
 
     function normalize(text) {
@@ -218,6 +287,7 @@
     function start() {
         observer = new MutationObserver(schedule);
         translateAll();
+        document.addEventListener("langchange", translateAll);           // flag click (layout.js)
         document.addEventListener("sitelanguagechange", translateAll);
     }
 

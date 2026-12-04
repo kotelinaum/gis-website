@@ -1,21 +1,46 @@
-// The map is built when the page is ready, so the language scripts (i18n.js) are loaded first.
+// The map is built when the page is ready.
 function startMap() {
 
-    // Texts we write ourselves, used if translations.js is missing a key
-    var FALLBACK = {
-        "map.layer": "Обложувалници",
-        "map.legend": "Кладилници во радиус од 400м",
-        "map.address": "Адреса",
-        "map.city": "Град",
-        "map.municipality": "Општина",
-        "map.search": "Пребарај адреса или место",
-        "map.bookmark.macedonia": "Македонија"
+    // The chosen language is saved by layout.js (the flags) in the browser, under the name "lang"
+    function getLang() {
+        var l = localStorage.getItem("lang") || "mk";
+        return MAP_TEXT[l] ? l : "mk";
+    }
+
+    // Texts of the map in the 3 languages (so the map does not depend on translations.js having them)
+    var MAP_TEXT = {
+        mk: {
+            "map.layer": "Обложувалници",
+            "map.legend": "Кладилници во радиус од 400м",
+            "map.address": "Адреса",
+            "map.city": "Град",
+            "map.municipality": "Општина",
+            "map.search": "Пребарај адреса или место",
+            "map.bookmark.macedonia": "Македонија"
+        },
+        en: {
+            "map.layer": "Betting shops",
+            "map.legend": "Betting shops within 400 m",
+            "map.address": "Address",
+            "map.city": "City",
+            "map.municipality": "Municipality",
+            "map.search": "Find address or place",
+            "map.bookmark.macedonia": "North Macedonia"
+        },
+        sq: {
+            "map.layer": "Bastoret",
+            "map.legend": "Bastoret brenda rrezes 400 m",
+            "map.address": "Adresa",
+            "map.city": "Qyteti",
+            "map.municipality": "Komuna",
+            "map.search": "Gjej adresë ose vend",
+            "map.bookmark.macedonia": "Maqedonia e Veriut"
+        }
     };
 
     // Text in the current language
     function tr(key) {
-        var text = window.I18N ? window.I18N.t(key) : key;
-        return text === key ? (FALLBACK[key] || key) : text;
+        return MAP_TEXT[getLang()][key] || MAP_TEXT.mk[key] || key;
     }
 
     require([
@@ -179,6 +204,7 @@ function startMap() {
         }
 
         applyLanguage();
+        document.addEventListener("langchange", applyLanguage);          // flag click (layout.js)
         document.addEventListener("sitelanguagechange", applyLanguage);
     });
 }
